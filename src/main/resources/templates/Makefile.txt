@@ -1,0 +1,18 @@
+.PHONY: build run test docker
+
+APP_NAME := [(${appName})]
+
+build:
+	go build -ldflags="-s -w" -o bin/$(APP_NAME) ./cmd/server/
+
+run:
+	go run ./cmd/server/
+
+test:
+	go test -v -race ./...
+
+docker:
+	docker-compose up --build -d
+
+docker-down:
+	docker-compose down

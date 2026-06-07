@@ -1,0 +1,30 @@
+# Auto-generated config.yaml
+server:
+  addr: "0.0.0.0:[(${port})]"
+  read_timeout: 10
+  write_timeout: 10
+
+log:
+  level: "[(${logLevel})]"
+  file_path: "./logs/app.log"
+[# th:if="${enableDb}"]
+
+database:
+  driver: "mysql"
+  host: "[(${dbHost})]"
+  port: [(${dbPort})]
+  username: "[(${dbUser})]"
+  password: "changeme"
+  dbname: "[(${dbName})]"
+[/]
+[# th:if="${enableRedis}"]
+
+redis:
+  host: "[(${redisHost})]"
+  port: [(${redisPort})]
+  password: ""
+  db: 0
+[/]
+
+worker:
+  count: [(${workers})]

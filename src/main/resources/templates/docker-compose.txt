@@ -1,0 +1,46 @@
+# Auto-generated docker-compose.yaml
+version: "3.8"
+
+services:
+  [(${appName})]:
+    build: .
+    ports:
+      - "[(${port})]:[(${port})]"
+    environment:
+      - APP_ENV=production
+      - LOG_LEVEL=[(${logLevel})]
+    restart: unless-stopped
+[# th:if="${enableDb}"]
+    depends_on:
+      - db
+[/]
+[# th:if="${enableRedis}"]
+      - redis
+[/]
+
+[# th:if="${enableDb}"]
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: changeme
+      MYSQL_DATABASE: [(${dbName})]
+      MYSQL_USER: [(${dbUser})]
+      MYSQL_PASSWORD: changeme
+    ports:
+      - "[(${dbPort})]:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+[/]
+[# th:if="${enableRedis}"]
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "[(${redisPort})]:6379"
+    restart: unless-stopped
+[/]
+
+volumes:
+[# th:if="${enableDb}"]
+  db_data:
+[/]
